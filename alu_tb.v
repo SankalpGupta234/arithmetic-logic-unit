@@ -11,6 +11,7 @@ module alu_tb;
     alu alu0(.a(a), .b(b), .opcode(opcode), .res(res));
 
     integer i;
+    integer errors = 0;
 
     initial begin 
         $dumpfile("alu.vcd");
@@ -32,10 +33,11 @@ module alu_tb;
 
             if (res !== expected) begin 
                 $display("FAIL: a = %d, b = %d, opcode = %d, res = %d", a, b, opcode, res);
+                errors = errors + 1;
             end
         end
 
-        $display("done!");
+        $display("done! %d cases tested with %d errors", i, errors);
         $finish;
     end
 

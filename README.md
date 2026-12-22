@@ -29,14 +29,12 @@ flowchart LR
     BU0 -->|Bitwise NOT| MUX
     BU0 -->|Left Shift| MUX
     MUX --> Y["Result [3:0]"]
-    AS0 --> C0["Carry out (ADD)"]
-    AS0 --> C1["Carry out (SUB)"]
     SEL["Select [2:0]"] -.-> MUX
 ```
 
 ## Select Table
 
-| Select Bit | Operation |
+| Select Value (```opcode```) | Operation |
 | --- | --- |
 | 0 | Add |
 | 1 | Subtract |

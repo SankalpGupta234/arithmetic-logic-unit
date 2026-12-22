@@ -7,6 +7,7 @@ module addsub4_tb #(parameter N = 4);
     wire [N-1:0] sum;
     wire cout, overflow;
     integer i;
+    integer errors = 0;
 
     addsub4 #(.N(N)) as4 (.a(a), .b(b), .m(m), .sum(sum), .cout(cout), .overflow(overflow));
 
@@ -25,12 +26,14 @@ module addsub4_tb #(parameter N = 4);
                     if (sum == a - b && cout == 1)
                         $display("PASS: %d - %d = %d (overflow: %d)", $signed(a), $signed(b), $signed(sum), overflow);
                     else 
+                        errors = errors + 1;
                         $display("FAIL: %d - %d = %d (overflow: %d)", $signed(a), $signed(b), $signed(sum), overflow);
                 end
                 if (a < b) begin
                     if (sum == a - b && cout == 0)
                         $display("PASS: %d - %d = %d (overflow: %d)", $signed(a), $signed(b), $signed(sum), overflow);
                     else
+                        errors = errors + 1;
                         $display("FAIL: %d - %d = %d (overflow: %d)", $signed(a), $signed(b), $signed(sum), overflow);
                 end
             end
@@ -38,9 +41,11 @@ module addsub4_tb #(parameter N = 4);
                 if ({cout, sum} == a + b)
                     $display("PASS: %d + %d = %d (overflow: %d)", $signed(a), $signed(b), $signed(sum), overflow);
                 else
+                    errors = errors + 1;
                     $display("FAIL: %d + %d = %d (overflow: %d)", $signed(a), $signed(b), $signed(sum), overflow);
             end
         end
+        $display("done! %d cases tested with %d errors", i, errors);
         $finish;
     end
 
